@@ -38,21 +38,21 @@ func main() {
 
 	// Add binary variables (0 or 1) for each item
 	vars := make([]*cbc.Variable, len(items))
-	for i, item := range items {
-		vars[i] = problem.AddIntegerVariable(item.name, 0, 1)
+	for i := range items {
+		vars[i] = problem.AddIntegerVariable(items[i].name, 0, 1)
 	}
 
 	// Set objective: maximize total value
 	objective := make(map[*cbc.Variable]float64)
-	for i, item := range items {
-		objective[vars[i]] = item.value
+	for i := range items {
+		objective[vars[i]] = items[i].value
 	}
 	problem.SetObjective(objective, cbc.Maximize)
 
 	// Add weight constraint
 	weightConstraint := make(map[*cbc.Variable]float64)
-	for i, item := range items {
-		weightConstraint[vars[i]] = item.weight
+	for i := range items {
+		weightConstraint[vars[i]] = items[i].weight
 	}
 	problem.AddConstraintLe(weightConstraint, capacity)
 
@@ -69,11 +69,11 @@ func main() {
 
 	totalWeight := 0.0
 	totalValue := 0.0
-	for _, item := range items {
-		if solution.Variables[item.name] > 0.5 { // Check if selected (binary variable)
-			fmt.Printf("  ✓ %s (value=%.0f, weight=%.0f)\n", item.name, item.value, item.weight)
-			totalWeight += item.weight
-			totalValue += item.value
+	for i := range items {
+		if solution.Variables[items[i].name] > 0.5 { // Check if selected (binary variable)
+			fmt.Printf("  ✓ %s (value=%.0f, weight=%.0f)\n", items[i].name, items[i].value, items[i].weight)
+			totalWeight += items[i].weight
+			totalValue += items[i].value
 		}
 	}
 

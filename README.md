@@ -85,9 +85,7 @@ func main() {
 
 ### Knapsack Problem Example
 
-```go
-// See examples/knapsack.go for a complete knapsack problem implementation
-```
+See `examples/knapsack/main.go` for a complete knapsack problem implementation.
 
 ## API Reference
 
@@ -121,9 +119,11 @@ go test
 ## Running Examples
 
 ```bash
-cd go-cbc/examples
-go run simple.go
-go run knapsack.go
+# Simple optimization
+go run examples/simple/main.go
+
+# Knapsack problem
+go run examples/knapsack/main.go
 ```
 
 ## Platform Support
